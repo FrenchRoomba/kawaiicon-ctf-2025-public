@@ -9,7 +9,7 @@ publish_files = ["src"]
 description = """
 Google Photos was starting to get expensive so I figured I'd prototype my own photo storage solution. It even lets you upload multiple photos at once!
 """
-author = "?"
+author = "Skelmis"
 
 [checks]
 script = "solve/autosolve.sh"

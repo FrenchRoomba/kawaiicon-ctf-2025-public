@@ -8,7 +8,7 @@ connection_info = "https://woof-arf-waf.ctf.frenchroomba.nz"
 publish_files = ["src"]
 
 description = """"""
-author = "?"
+author = "Jess"
 
 [checks]
 script = "solve/autosolve.sh"
