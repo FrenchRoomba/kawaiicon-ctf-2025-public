@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: sqli2win
+spec:
+  gatewayClassName: cluster-tcp-gateway
+  listeners:
+    - name: sqli2win
+      protocol: TCP
+      port: 30001
+---
+apiVersion: gateway.networking.k8s.io/v1alpha2
+kind: TCPRoute
+metadata:
+  name: sqli2win
+spec:
+  parentRefs:
+    - name: sqli2win
+  rules:
+    - backendRefs:
+        - name: sqli2win
+          port: 1337

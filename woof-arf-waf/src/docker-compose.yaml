@@ -1,0 +1,38 @@
+services:
+  web:
+    build: web
+    env_file: .env
+    environment:
+      MARVIN_ENDPOINT: http://proxy:8080/marvin
+    networks:
+      - secure
+
+  waf:
+    image: ghcr.io/coreruleset/modsecurity-crs:nginx
+    environment:
+      BACKEND: http://web
+      MARVIN: http://marvin/visit
+      # extra secure!
+      ANOMALY_INBOUND: 1
+      PARANOIA: 3
+    networks:
+      waf:
+      secure:
+        aliases: [proxy]
+    volumes:
+      - ./location_common.conf.template:/etc/nginx/templates/includes/location_common.conf.template
+    ports:
+      - 8080:8080
+
+  marvin:
+    image: ghcr.io/downunderctf/docker-vendor/xssbot:chrome
+    privileged: true
+    environment:
+      OUTBOUND_AUTH_METHOD: http-get
+      OUTBOUND_AUTH_HTTP_GET_URL: http://waf:8080/adminAuth?token=${ADMIN_TOKEN}
+    networks:
+      - waf
+
+networks:
+  waf:
+  secure:

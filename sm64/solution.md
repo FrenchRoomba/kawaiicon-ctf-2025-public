@@ -1,0 +1,5 @@
+- bps is named the md5 hash for sm64
+- patch sm64 us rom with bps
+- open it to find peach telling you she likes quad64
+- open rom in quad64, then open every level to find flag
+- final flag is `kawaiicon{first-name-mario-last-name-mario}`

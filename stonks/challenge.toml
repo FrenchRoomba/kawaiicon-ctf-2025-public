@@ -1,0 +1,16 @@
+name = "stonks"
+slug = "stonks"
+flag = "kawaiicon{de04d7996fda85a01db0cc0f29c050d7}"
+tags = ["web"]
+connection_type = "INSTANCED"
+
+publish_files = [ "src/static", "src/api.js", "src/db.js", "src/docker-compose.yml", "src/Dockerfile", "src/index.js", "src/package.json", "src/package-lock.json" ]
+
+description = """
+To the moon!
+"""
+author = "Hexf"
+
+[checks]
+script = "solve/solve.py"
+local-arg = "http://localhost:80"

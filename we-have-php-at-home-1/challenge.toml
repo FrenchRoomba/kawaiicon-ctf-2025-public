@@ -1,0 +1,16 @@
+name = "we-have-php-at-home-1"
+slug = "we-have-php-at-home-1"
+flag = "kawaiicon{d33beafc9db7a4459cc43688e02d3bff}"
+tags = ["web"]
+connection_type = "INSTANCED"
+
+publish_files = ["src"]
+
+description = """
+Have you ever seen a web framework built on PowerShell before? Luckily, PowerShell is significantly more secure than PHP
+"""
+author = "tomais"
+
+[checks]
+script = "solve/solve.sh"
+local-arg = "http://localhost:80"

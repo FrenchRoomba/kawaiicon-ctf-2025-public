@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqli2win
+spec:
+  selector:
+    app: sqli2win
+  ports:
+    - port: 1337
+      targetPort: 1337

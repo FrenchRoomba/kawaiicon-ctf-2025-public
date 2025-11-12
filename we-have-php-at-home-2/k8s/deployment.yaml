@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flag
+data:
+  flag.txt: |
+    kawaiicon{cba292a52ccc9b9e679c05a2e251b440}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: web
+          image: "ghcr.io/frenchroomba/we-have-php-at-home-2/we-have-php-at-home-2@sha256:c50e77d1136928925fd58927be4071d6480bc077400ff70001b324e04eeb2fcd"
+          ports:
+            - containerPort: 80
+              name: http-web-svc
+          volumeMounts:
+            - name: config-volume
+              mountPath: /opt/psweb/flag.txt
+              subPath: flag.txt
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 100m
+              memory: 500Mi
+      imagePullSecrets:
+        - name: ghcr-pull
+      volumes:
+        - name: config-volume
+          configMap:
+            name: flag
+            items:
+              - key: flag.txt
+                path: flag.txt

@@ -1,0 +1,28 @@
+services:
+  web:
+    build: web
+    read_only: true
+    environment:
+      MARVIN_ENDPOINT: http://marvin/visit
+    networks:
+      - secure
+    ports:
+      - 80:80
+    volumes:
+      - database:/db
+
+  marvin:
+    image: ghcr.io/downunderctf/docker-vendor/xssbot:chrome
+    privileged: true
+    environment:
+      OUTBOUND_AUTH_METHOD: cookiejar
+    networks:
+      - secure
+    volumes:
+      - ./cookiejar:/var/marvin/auth/cookiejar
+
+networks:
+  secure:
+
+volumes:
+  database:

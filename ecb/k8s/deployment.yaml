@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: web
+          image: "ghcr.io/frenchroomba/ecb/ecb@sha256:72247a0ce7318fdf6bd711b128af3db4681343186b1ebbb47aa406fee352da4f"
+          ports:
+            - containerPort: 80
+              name: http-web-svc
+          env:
+            - name: AES_KEY
+              value: cc10cuhYznlTC1ee560p
+            - name: FLAG
+              value: kawaiicon{fe0008e2660473ba15822cc728625fc2}
+          resources:
+            limits:
+              memory: 1000Mi
+            requests:
+              cpu: 50m
+              memory: 200Mi
+      imagePullSecrets:
+        - name: ghcr-pull

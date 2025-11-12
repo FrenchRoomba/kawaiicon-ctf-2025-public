@@ -1,0 +1,19 @@
+name = "survey"
+slug = "survey"
+flag = "kawaiicon{surveys_are_fun}"
+description = """\
+In this CTF we're inverting the regular survey flag and asking you to provide us the survey!
+Please provide a surveyjs survey for us to fill out. Don't worry, we're sanitizing the input...
+"""
+category = "survey"
+tags = ["web"]
+connection_type = "LINK"
+connection_info = "https://survey.ctf.frenchroomba.nz"
+
+publish_files = [ "src/cookiejar", "src/docker-compose.yaml", "src/web" ]
+
+[checks]
+script = "solve/autosolve.sh"
+local-arg = "http://localhost:80"
+remote-arg = "https://survey.ctf.frenchroomba.nz"
+

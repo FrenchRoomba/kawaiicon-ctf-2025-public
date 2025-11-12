@@ -1,0 +1,18 @@
+name = "super-viewer"
+slug = "super-viewer"
+flag = "kawaiicon{5fe9e6be8493455a9ae546bf2da93fab}"
+tags = ["web"]
+connection_type = "INSTANCED"
+
+publish_files = ["src/main.py"]
+
+description = """
+View your Supers 9k superheroes and villians. Upload your game files to see their stats!
+
+The flag lives in /flag.txt
+"""
+author = "pruby"
+
+[checks]
+script = "solve/autosolve.sh"
+local-arg = "http://localhost:80"

@@ -1,0 +1,18 @@
+name = "we-have-php-at-home-2"
+slug = "we-have-php-at-home-2"
+flag = "kawaiicon{cba292a52ccc9b9e679c05a2e251b440}"
+tags = ["web"]
+connection_type = "LINK"
+connection_info = "https://we-have-php-at-home-2.ctf.frenchroomba.nz"
+
+publish_files = ["src"]
+
+description = """
+Have you ever seen a web framework built on Powershell before? Luckily, Powershell is significantly more secure than PHP. And it's even more secure now that we're using a better auth system!
+"""
+author = "ss23"
+
+[checks]
+script = "solve/solve.py"
+local-arg = "http://localhost:80"
+remote-arg = "https://we-have-php-at-home-2.ctf.frenchroomba.nz"

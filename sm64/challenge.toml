@@ -1,0 +1,11 @@
+name = "mario"
+slug = "mario"
+flag = "kawaiicon{first-name-mario-last-name-mario}"
+tags = ["misc"]
+
+publish_files = [ "20b854b239203baf6c961b850a4a51a2.bps" ]
+
+description = """
+Princess "Peach" Toadstool
+"""
+author = "sharlot"

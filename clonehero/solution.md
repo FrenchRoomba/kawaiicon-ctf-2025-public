@@ -1,0 +1,6 @@
+- sng file plays fine in clone hero, but cant be extracted
+- one of the files has its name changed to all forward slashes `////////`
+- changing it back to something else reveals it is a password protected zip file
+- the password is contained in multiple events in the notes.mid file (one for each letter)
+- password is `fortnitefest`
+- final flag is `kawaiicon{play_rock_band_3_deluxe}`

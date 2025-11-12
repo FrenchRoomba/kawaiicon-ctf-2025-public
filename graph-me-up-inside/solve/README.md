@@ -1,0 +1,1 @@
+We notice from the binary and putting in some flag-ish values that correct flag bytes will always jump to the next closest section. Applying this restriction to all the sections gives us the flag.

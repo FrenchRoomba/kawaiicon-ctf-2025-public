@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flag
+data:
+  flag.txt: |
+    kawaiicon{e61f0e25a448b2d754d1256d29106294}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sqli2win
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sqli2win
+  template:
+    metadata:
+      labels:
+        app: sqli2win
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: sqli2win
+          image: "ghcr.io/frenchroomba/sqli2win/sqli2win@sha256:73c919f36c891fb7b424999d07a7aa5ac3c350cc4c982905b81f9daff99ee735"
+          ports:
+            - containerPort: 1337
+          volumeMounts:
+            - name: config-volume
+              mountPath: /home/ctf/chal/flag.txt
+              subPath: flag.txt
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 100m
+              memory: 500Mi
+          securityContext:
+            privileged: true
+      imagePullSecrets:
+        - name: ghcr-pull
+      volumes:
+        - name: config-volume
+          configMap:
+            name: flag
+            items:
+              - key: flag.txt
+                path: flag.txt

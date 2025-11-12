@@ -1,0 +1,16 @@
+name = "ecb"
+slug = "ecb"
+flag = "kawaiicon{fe0008e2660473ba15822cc728625fc2}"
+tags = ["web", "crypto"]
+connection_type = "LINK"
+connection_info = "https://ecb.ctf.frenchroomba.nz"
+
+publish_files = [ "src/docker-compose.yml", "src/Dockerfile", "src/flag.php", "src/index.html", "src/register.php" ]
+
+description = ""
+author = "jamie"
+
+[checks]
+script = "solve/solve.py"
+local-arg = "http://localhost:80"
+remote-arg = "https://ecb.ctf.frenchroomba.nz"

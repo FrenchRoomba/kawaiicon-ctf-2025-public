@@ -1,0 +1,19 @@
+name = "linkedin-zip"
+slug = "linkedin-zip"
+flag = "kawaiicon{327426bdf568e8a2bb18dd4ded9757e9}"
+tags = ["pwn"]
+connection_type = "CMD"
+connection_info = "nc tcp.ctf.frenchroomba.nz 30002"
+
+publish_files = [ "src/docker-compose.yml", "src/Dockerfile", "src/flag.txt", "src/linkedin_zip", "src/linkedin_zip.c", "src/Makefile" ]
+
+
+description = """
+I can't get enough of the LinkedIn daily puzzles, so I created my own local version to practice on.
+"""
+author = "tomais"
+
+[checks]
+script = "solve/solve.py"
+local-arg = "localhost:1337"
+remote-arg = "tcp.ctf.frenchroomba.nz:30002"

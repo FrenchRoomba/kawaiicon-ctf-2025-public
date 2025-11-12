@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: frontend
+          image: "ghcr.io/frenchroomba/image-lock/frontend@sha256:45e2e9addf12207eb5d0d857d66a8734affe0039c641707d441b49c3c0fd0a2e"
+          ports:
+            - containerPort: 80
+              name: http-front-svc
+          resources:
+            limits:
+              memory: 1000Mi
+            requests:
+              cpu: 50m
+              memory: 100Mi
+      imagePullSecrets:
+        - name: ghcr-pull
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: api
+          image: "ghcr.io/frenchroomba/image-lock/api@sha256:0c2aa66a7291342ed0925147109d88ba2be894bf0e83dbeba29bd86d674206dc"
+          securityContext:
+            privileged: true
+          ports:
+            - containerPort: 8000
+              name: http-api-svc
+          env:
+            - name: device
+              value: "cpu"
+            - name: FLAG
+              value: "kawaiicon{0a8b296a0fcf845bac97f58ca88fac05}"
+            - name: THRESHOLD
+              value: "0.99"
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 500m
+              memory: 1000Mi
+      imagePullSecrets:
+        - name: ghcr-pull

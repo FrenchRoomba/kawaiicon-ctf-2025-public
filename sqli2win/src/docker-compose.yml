@@ -1,0 +1,8 @@
+services:
+  sqli2win:
+    build: "."
+    ports:
+      - "1337:1337"
+    privileged: true
+    volumes:
+    - ./flag.txt:/home/ctf/chal/flag.txt

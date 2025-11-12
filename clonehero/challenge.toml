@@ -1,0 +1,23 @@
+name = "clonehero"
+slug = "clonehero"
+flag = "kawaiicon{play_rock_band_3_deluxe}"
+tags = ["misc"]
+
+publish_files = [ "MGMT - Kids (torqqes).sng" ]
+
+description = """
+<p>The music video for &quot;Kids,&quot; depicting a toddler frightened by various surreal monsters and events, received some criticism for its supposed treatment of the child; however, a &quot;behind the scenes&quot; video that the band later released through YouTube shows the child laughing while interacting with the &quot;monsters&quot; (actors and puppets).</p>
+<p>Original chart by <a href="https://rhythmverse.co/songfile/6b24c1c835a44f86a6894fe7d5b2284f">torqqes</a></p>
+<p>Song &quot;Kids&quot; by MGMT from the album <em>Oracular Spectacular</em>.</p>
+<p>Performed by MGMT.</p>
+<p>Written by Andrew VanWyngarden and Ben Goldwasser.</p>
+<p>Produced by MGMT and Dave Fridmann.</p>
+<p>Engineered by Dave Fridmann.</p>
+<p>Composed by Andrew VanWyngarden.</p>
+<p>Lyrics by Greg Calbi and Ben Goldwasser.</p>
+<p>Mastered by Ben Goldwasser.</p>
+<p>Composed by MGMT.</p>
+<p>Copyright 2007 Columbia Records, a division of Sony Music Entertainment.</p>
+<p>Listen on <a href="https://music.youtube.com/watch?v=VHb_XIql_gU">YouTube Music</a>, <a href="https://music.apple.com/nz/album/kids/264720008">Apple Music</a>, <a href="https://music.amazon.com.au/tracks/B0B2895K73">Amazon Music</a>, <a href="https://www.deezer.com/track/536485">Deezer</a>, <a href="https://tidal.com/track/1317019">Tidal</a>, <a href="https://www.qobuz.com/nz-en/album/oracular-spectacular-mgmt/0888880287779">Qobuz</a>, <a href="https://audiomack.com/mgmt/song/kids">Audiomack</a>, <a href="https://www.iheart.com/artist/mgmt-89432/songs/kids-1796994/">iHeartRadio</a>, <a href="https://www.hoopladigital.com/music/time-to-pretend-mgmt/15633117">hoopla</a>, <a href="https://www.jango.com/music/MGMT/Kids/video?sid=129227">Jango</a>, <a href="https://lin.ee/gYR30bX">Line Music</a>, <a href="https://app.moov.hk/Lg0mo">MOOV</a>, <a href="https://www.melon.com/song/detail.htm?songId=1878879">Melon</a>, <a href="https://soundcloud.com/whoismgmt/kids">SoundCloud</a></p>
+"""
+author = "sharlot"

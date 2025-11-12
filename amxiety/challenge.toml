@@ -1,0 +1,9 @@
+name = "amxiety"
+slug = "amxiety"
+flag = "kawaiicon{7tH20lYu7T4Vxwhq3qb25gz3IY8no}"
+tags = ["rev"]
+
+publish_files = [ "dist/amxiety" ]
+
+description = ""
+author = "jamie"

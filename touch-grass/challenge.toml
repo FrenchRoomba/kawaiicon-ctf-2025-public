@@ -1,0 +1,12 @@
+name = "touch-grass"
+slug = "touch-grass"
+flag = "kawaiicon{R6RAEF62JWNC}"
+tags = ["osint"]
+
+publish_files = [ "image1.jpg", "image2.jpg" ]
+
+description = """
+Do you yearn for the mines?<br>
+<i>Note: Once you enter the location, please go to the end of the cave to search for the flag. If you suspect the flag should be present but isn't, open a support ticket on Discord</i>
+"""
+author = "Izzy Irvine"

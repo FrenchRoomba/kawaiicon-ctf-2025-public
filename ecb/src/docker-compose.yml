@@ -1,0 +1,9 @@
+services:
+  web:
+    build: "."
+    ports:
+      - "80:80"
+    environment:
+      FLAG: kawaiicon{TEST}
+      # key is different on the remote instance
+      AES_KEY: testTESTtestTEST

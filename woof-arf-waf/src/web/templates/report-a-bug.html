@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h1>Report a bug</h1>
+    <p>Here at Puppers&#8482;, security is our number 1 priority.</p>
+    <p>You can rest asured that you data is safe with arfs!</p>
+    <form action="/report-a-bug" method="post">
+        <label for="link">Link to bug:</label>
+        <input type="text" name="link" id="link" placeholder="Link">
+        {% if msg %}
+            <p style="color: rgb(125, 60, 233);">{{ msg }}</p>
+        {% else %}
+        {%endif %}
+    </form>
+{% endblock %}

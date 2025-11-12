@@ -1,0 +1,19 @@
+name = "dc"
+slug = "dc"
+flag = "kawaiicon{f371a32c6fd6e111c138de3ccee87d5b}"
+connection_type = "LINK"
+connection_info = "https://dc.ctf.frenchroomba.nz"
+
+publish_files = [ "src/docker-compose.yml", "src/Dockerfile", "src/flag.txt", "src/index.cgi", "src/verify.dc" ]
+
+description = """
+dc stands for "do cryptography"
+"""
+author = "jamie"
+
+tags = [ "rev", "web", "crypto" ]
+
+[checks]
+script = "solve/autosolve.sh"
+local-arg = "http://localhost:80"
+remote-arg = "https://dc.ctf.frenchroomba.nz"

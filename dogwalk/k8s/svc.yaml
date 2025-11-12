@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dogwalk
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-scheme: "internet-facing"
+    service.beta.kubernetes.io/aws-load-balancer-ip-address-type: "dualstack"
+spec:
+  selector:
+    app: dogwalk
+  ports:
+    - port: 1337
+      targetPort: 1337

@@ -1,0 +1,123 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: secure-image-platform-flag
+  namespace: challenges-isolated
+data:
+  flag.txt: |
+    kawaiicon{ffbf5dbb441c5567130a6fe24afb7780}
+---
+apiVersion: kube-ctf.downunderctf.com/v1
+kind: IsolatedChallenge
+metadata:
+  name: secure-image-platform
+spec:
+  expires: 3600
+  available_at: 1600000000
+  type: web
+  template: |
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: "ctf-{{ deployment_id }}"
+      namespace: challenges-isolated
+      labels:
+        kube-ctf.downunderctf.com/type: web
+        kube-ctf.downunderctf.com/name: secure-image-platform
+        isolated-challenge.kube-ctf.downunderctf.com/deployment: "{{ deployment_id }}"
+        isolated-challenge.kube-ctf.downunderctf.com/owner: "{{ owner_id }}"
+      annotations:
+        janitor/expires: "{{ expires }}"
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          isolated-challenge.kube-ctf.downunderctf.com/deployment: "{{ deployment_id }}"
+          isolated-challenge.kube-ctf.downunderctf.com/owner: "{{ owner_id }}"
+      template:
+        metadata:
+          labels:
+            role: web
+            kube-ctf.downunderctf.com/type: web
+            kube-ctf.downunderctf.com/name: secure-image-platform
+            isolated-challenge.kube-ctf.downunderctf.com/deployment: "{{ deployment_id }}"
+            isolated-challenge.kube-ctf.downunderctf.com/owner: "{{ owner_id }}"
+        spec:
+          enableServiceLinks: false
+          automountServiceAccountToken: false
+          containers:
+          - name: web
+            image: ghcr.io/frenchroomba/secure-image-platform/secure-image-platform:sha-955563647e6f89092855526debd36fb6ba43b386
+            resources:
+              limits:
+                memory: 256Mi
+              requests:
+                cpu: 20m
+                memory: 64Mi
+            ports:
+            - containerPort: 80
+              name: http-web-svc
+            volumeMounts:
+              - name: config-volume
+                mountPath: /code/flag.txt
+                subPath: flag.txt
+              - name: config-volume
+                mountPath: /flag.txt
+                subPath: flag.txt
+            readinessProbe:
+              httpGet:
+                path: /
+                port: http-web-svc
+          imagePullSecrets:
+            - name: ghcr-pull
+          volumes:
+            - name: config-volume
+              configMap:
+                name: secure-image-platform-flag
+                items:
+                  - key: flag.txt
+                    path: flag.txt
+    ---
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: "ctf-{{ deployment_id }}"
+      namespace: challenges-isolated
+      labels:
+        kube-ctf.downunderctf.com/type: web
+        kube-ctf.downunderctf.com/name: secure-image-platform
+        isolated-challenge.kube-ctf.downunderctf.com/deployment: "{{ deployment_id }}"
+        isolated-challenge.kube-ctf.downunderctf.com/owner: "{{ owner_id }}"
+      annotations:
+        janitor/expires: "{{ expires }}"
+    spec:
+      selector:
+        role: web
+        isolated-challenge.kube-ctf.downunderctf.com/deployment: "{{ deployment_id }}"
+      ports:
+        - port: 80
+          targetPort: http-web-svc
+    ---
+    apiVersion: gateway.networking.k8s.io/v1
+    kind: HTTPRoute
+    metadata:
+      name: ctf-ingress-{{ deployment_id }}
+      namespace: challenges-isolated
+      labels:
+        kube-ctf.downunderctf.com/type: web
+        kube-ctf.downunderctf.com/name: secure-image-platform
+        isolated-challenge.kube-ctf.downunderctf.com/deployment: "{{ deployment_id }}"
+        isolated-challenge.kube-ctf.downunderctf.com/owner: "{{ owner_id }}"
+      annotations:
+        janitor/expires: "{{ expires }}"
+    spec:
+      parentRefs:
+        - name: cluster-gateway
+          namespace: envoy-gateway-system
+      hostnames:
+        - {{ deployment_id }}.ctf.frenchroomba.nz
+      rules:
+        - backendRefs:
+            - kind: Service
+              name: ctf-{{ deployment_id }}
+              port: 80

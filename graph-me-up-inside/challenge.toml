@@ -1,0 +1,10 @@
+name = "graph-me-up-inside"
+slug = "graph-me-up-inside"
+flag = "kawaiicon{graph_theory_is_a_scam_by_big_königsberg_to_sell_more_bridges}"
+tags = ["rev"]
+
+publish_files = [ "src/graph_me_up_inside" ]
+
+description = """
+I noded my flag too hard and now it's gone everywhere. Can you help me recover the flag?<br><br><i>Note:</i> your input to the program should include the <tt>kawaiicon{</tt> ... <tt>}</tt> structure. If you happen to find an input which matches this structure and is accepted by the checker but is not accepted by this website, let us know and we will give you the intended flag."""
+author = "tomais"
