@@ -1,0 +1,8 @@
+services:
+  linkedin_zip:
+    build: "."
+    ports:
+      - "1337:1337"
+    privileged: true
+    volumes:
+    - ./flag.txt:/flag.txt

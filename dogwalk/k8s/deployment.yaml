@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flag
+data:
+  flag.txt: |
+    kawaiicon{f6d58f3e8f96f47c4c44}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dogwalk
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dogwalk
+  template:
+    metadata:
+      labels:
+        app: dogwalk
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: dogwalk
+          image: "ghcr.io/frenchroomba/dogwalk/dogwalk@sha256:0f40b2ed44d5e5fa117f51286eb3b0ac8662286cb5a0c5d8b34bb8cf4b088c9d"
+          ports:
+            - containerPort: 1337
+          volumeMounts:
+            - name: config-volume
+              mountPath: /home/ctf/chal/flag.txt
+              subPath: flag.txt
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 100m
+              memory: 500Mi
+          securityContext:
+            privileged: true
+      imagePullSecrets:
+        - name: ghcr-pull
+      volumes:
+        - name: config-volume
+          configMap:
+            name: flag
+            items:
+              - key: flag.txt
+                path: flag.txt

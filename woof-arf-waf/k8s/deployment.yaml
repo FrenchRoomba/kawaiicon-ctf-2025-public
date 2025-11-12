@@ -1,0 +1,126 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: web
+          image: "ghcr.io/frenchroomba/woof-arf-waf/web@sha256:4febc3ea8c6fae78f5ececa53a70841ccd68717b472622e75014eaeecdb3f026"
+          ports:
+            - containerPort: 80
+              name: http-web-svc
+          env:
+            - name: MARVIN_ENDPOINT
+              value: http://waf/marvin
+            - name: SERVER_NAME
+              value: frontend
+            - name: SECRET_KEY
+              value: 36c9fadd2c4a58c7c0ec23ab96ca6085d182338ee610dd97805b72b5881c
+            - name: ADMIN_TOKEN
+              value: 52cf0a2faf287668da50df029b5be606a063eca3373ef7e96d4a4b254311
+            - name: FLAG
+              value: kawaiicon{2e152f8e48c588e8f65745c98c28c263}
+          resources:
+            limits:
+              memory: 1000Mi
+            requests:
+              cpu: 50m
+              memory: 400Mi
+      imagePullSecrets:
+        - name: ghcr-pull
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marvin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: marvin
+  template:
+    metadata:
+      labels:
+        app: marvin
+    spec:
+      containers:
+        - name: marvin
+          image: ghcr.io/downunderctf/docker-vendor/xssbot:chrome
+          securityContext:
+            privileged: true
+          ports:
+            - containerPort: 80
+              name: http-marvin-svc
+          env:
+            - name: OUTBOUND_AUTH_METHOD
+              value: "http-get"
+            - name: OUTBOUND_AUTH_HTTP_GET_URL
+              value: "http://woof-arf-waf.ctf.frenchroomba.nz/adminAuth?token=52cf0a2faf287668da50df029b5be606a063eca3373ef7e96d4a4b254311"
+            - name: NODE_ENVIRONMENT
+              value: development
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 200m
+              memory: 400Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: waf
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: waf
+  template:
+    metadata:
+      labels:
+        app: waf
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: waf
+          image: ghcr.io/coreruleset/modsecurity-crs:nginx
+          env:
+            - name: BACKEND
+              value: "http://web"
+            - name: MARVIN
+              value: "http://marvin/visit"
+            - name: ANOMALY_INBOUND
+              value: "1"
+            - name: PARANOIA
+              value: "3"
+          ports:
+            - containerPort: 8080
+              name: http-waf-svc
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/nginx/templates/includes/location_common.conf.template
+              subPath: location_common.conf.template
+          resources:
+            limits:
+              memory: 1000Mi
+            requests:
+              cpu: 50m
+              memory: 100Mi
+      volumes:
+        - name: config-volume
+          configMap:
+            name: waf-config
+            items:
+              - key: location_common.conf.template
+                path: location_common.conf.template

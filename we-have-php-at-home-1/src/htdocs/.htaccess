@@ -1,0 +1,6 @@
+Options +ExecCGI
+AddHandler cgi-script .ps1
+DirectoryIndex index.ps1
+RewriteEngine On
+RewriteCond %{DOCUMENT_ROOT}/$1.ps1 -f
+RewriteRule ^(.*)$ $1.ps1 [L]

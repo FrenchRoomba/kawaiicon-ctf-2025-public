@@ -1,0 +1,8 @@
+[
+  {
+    "domain": "web",
+    "name": "flag",
+    "value": "kawaiicon{surveys_are_fun}",
+    "httponly": false
+  }
+]

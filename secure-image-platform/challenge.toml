@@ -1,0 +1,16 @@
+name = "secure image platform"
+slug = "secure-image-platform"
+flag = "kawaiicon{ffbf5dbb441c5567130a6fe24afb7780}"
+tags = ["web"]
+connection_type = "INSTANCED"
+
+publish_files = ["src"]
+
+description = """
+Google Photos was starting to get expensive so I figured I'd prototype my own photo storage solution. It even lets you upload multiple photos at once!
+"""
+author = "?"
+
+[checks]
+script = "solve/autosolve.sh"
+local-arg = "http://localhost:80"

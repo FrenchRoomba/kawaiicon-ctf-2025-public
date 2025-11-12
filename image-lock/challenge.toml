@@ -1,0 +1,14 @@
+name = "image-lock"
+slug = "image-lock"
+flag = "kawaiicon{0a8b296a0fcf845bac97f58ca88fac05}"
+tags = ["web"]
+connection_type = "LINK"
+connection_info = "https://image-lock.ctf.frenchroomba.nz"
+
+description = """You are allowed to make a lot of HTTP requests for this challenge, but please limit yourself to 3 requests in parallel"""
+author = "Tim Goddard"
+
+[checks]
+script = "solve/attack.py"
+local-arg = "http://127.0.0.1:8000/unlock"
+remote-arg = "https://image-lock.ctf.frenchroomba.nz:8000/unlock"

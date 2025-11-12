@@ -1,0 +1,17 @@
+[project]
+name = "secure-image-platform"
+version = "0.1.0"
+description = "Give us all the pictures, we promise not to share them!"
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+    "litestar>=2.17.0",
+    "magika>=0.6.2",
+    "pydantic>=2.11.8",
+    "uvicorn>=0.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.1.0",
+]

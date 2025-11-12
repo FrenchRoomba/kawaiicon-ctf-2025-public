@@ -1,0 +1,143 @@
+name: Build docker images
+
+on:
+  workflow_dispatch:
+  push:
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  define-rebuilds:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        images:
+          - - chall: woof-arf-waf
+              name: web
+              context: woof-arf-waf/src/web
+            - chall: image-lock
+              name: api
+              context: image-lock/src/services/api
+              lfs: true
+            - chall: image-lock
+              name: frontend
+              context: image-lock/src/services/frontend
+            - chall: dogwalk
+              name: dogwalk
+              context: dogwalk/src
+            - chall: dc
+              name: dc
+              context: dc/src
+            - chall: ecb
+              name: ecb
+              context: ecb/src
+            - chall: sqli2win
+              name: sqli2win
+              context: sqli2win/src
+            - chall: secure-image-platform
+              name: secure-image-platform
+              context: secure-image-platform/src
+            - chall: super-viewer
+              name: super-viewer
+              context: super-viewer/src
+            - chall: survey
+              name: survey
+              context: survey/src/web
+            - chall: we-have-php-at-home-1
+              name: we-have-php-at-home-1
+              context: we-have-php-at-home-1/src
+            - chall: we-have-php-at-home-2
+              name: we-have-php-at-home-2
+              context: we-have-php-at-home-2/src
+            - chall: stonks
+              name: stonks
+              context: stonks/src
+            - chall: linkedin-zip
+              name: linkedin-zip
+              context: linkedin-zip/src
+
+    outputs:
+      matrix: ${{ steps.rebuilds.outputs.images }}
+      dont-build: ${{ steps.rebuilds.outputs.images == '[]' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+        with:
+          lfs: false
+
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@24d32ffd492484c1d75e0c0b894501ddb9d30d62 # v47.0.0
+        with:
+          dir_names: true
+          dir_names_max_depth: 4
+          json: true
+
+      - name: Generate rebuild matrix
+        id: rebuilds
+        shell: python
+        run: |
+          import json
+          import itertools
+          import os
+
+          changed = json.loads("""${{ steps.changed-files.outputs.all_changed_files }}""")
+          images = json.loads("""${{ toJson(matrix.images) }}""")
+          rebuilds = set()
+
+          for change, image in itertools.product(changed, images):
+            if change.startswith(image["context"]):
+              print("Rebuilding:", image, "due to",change)
+              rebuilds.add(frozenset(image.items()))
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            images = json.dumps(list(map(dict, rebuilds)))
+            print(f"images={images}", file=output)
+
+  build:
+    runs-on: ubuntu-24.04
+    needs: define-rebuilds
+    if: ${{ needs.define-rebuilds.outputs.dont-build == 'false' }}
+
+    strategy:
+      matrix:
+        images: ${{ fromJSON(needs.define-rebuilds.outputs.matrix) }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+        with:
+          lfs: ${{ matrix.images.lfs }}
+
+      - name: Setup Docker buildx
+        uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3.11.1
+
+      - name: Login to ${{ env.REGISTRY }}
+        uses: docker/login-action@5e57cd118135c172c3672efd75eb46360885c0ef # v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@c1e51972afc2121e065aed6d45c65596fe445f3f # v5
+        with:
+          images: |
+            ${{ env.REGISTRY }}/frenchroomba/${{ matrix.images.chall }}/${{ matrix.images.name }}
+          tags: |
+            type=sha,format=long
+          flavor: |
+            latest=true
+
+      - name: Build and push image
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
+        with:
+          context: ${{ matrix.images.context }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

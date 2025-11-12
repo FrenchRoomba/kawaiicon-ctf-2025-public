@@ -1,0 +1,12 @@
+name = "melee"
+slug = "melee"
+flag = "kawaiicon{ban_wobbling}"
+tags = ["misc"]
+
+publish_files = [ "MY_COOL_REPLAY.slp" ]
+
+description = """
+I did some really cool stuff in this replay, but it's been corrupted! Can you help me fix it?<br/>
+I'm really only interested in the inputs I did in the first part of it.
+"""
+author = "sharlot"

@@ -1,0 +1,8 @@
+ssbu/src/**/target
+ssbu/src/**/*.py
+ssbu/src/**/*.pyc
+ssbu/src/Cargo.lock
+ssbu/src/.DS_Store
+stonks/src/node_modules
+.idea
+*.swp

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block resources %}
+<script src="{{ url_for('static', filename='search.js') }}"></script>
+<style>
+#results-container {
+    display: none;
+    border: 1px solid #ccc;
+    max-height: 414px;
+    overflow-y: auto;
+    background-color: #fff;
+    position: absolute;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+.search-result:hover {
+    background-color: #c98080;
+}
+</style>
+{% endblock %}
+{% block content %}
+    <h1>Puppers - Search</h1>
+    <p>Lots of puppies to pick from!</p>
+    <input type="text" id="search-box" placeholder="Search...">
+    <div id="results-container"></div>
+{% endblock %}

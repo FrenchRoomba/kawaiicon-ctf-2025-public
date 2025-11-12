@@ -1,0 +1,18 @@
+name = "dogwalk"
+slug = "dogwalk"
+flag = "kawaiicon{f6d58f3e8f96f47c4c44}"
+tags = ["pwn"]
+connection_type = "CMD"
+connection_info = "nc tcp.ctf.frenchroomba.nz 30000"
+
+publish_files = ["src/dogwalk"]
+
+description = """
+You lost your dog, hopefully you can find it
+"""
+author = "Avocado"
+
+[checks]
+script = "solve/solve.py"
+local-arg = "localhost:1337"
+remote-arg = "tcp.ctf.frenchroomba.nz:30000"

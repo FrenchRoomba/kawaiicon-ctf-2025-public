@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: dogwalk
+spec:
+  gatewayClassName: cluster-tcp-gateway
+  listeners:
+    - name: dogwalk
+      protocol: TCP
+      port: 30000
+---
+apiVersion: gateway.networking.k8s.io/v1alpha2
+kind: TCPRoute
+metadata:
+  name: dogwalk
+spec:
+  parentRefs:
+    - name: dogwalk
+  rules:
+    - backendRefs:
+        - name: dogwalk
+          port: 1337

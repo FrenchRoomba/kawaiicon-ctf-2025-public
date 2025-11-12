@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: web
+          image: "ghcr.io/frenchroomba/survey/survey@sha256:57ec9b557504188f7e70365e73df96eff0b3f69d58e33807db57f813a56b10aa"
+          ports:
+            - containerPort: 80
+              name: http-web-svc
+          env:
+            - name: MARVIN_ENDPOINT
+              value: http://marvin/visit
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 50m
+              memory: 400Mi
+          volumeMounts:
+            - name: database
+              mountPath: /db
+      volumes:
+        - name: database
+          persistentVolumeClaim:
+            claimName: database
+      imagePullSecrets:
+        - name: ghcr-pull
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marvin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: marvin
+  template:
+    metadata:
+      labels:
+        app: marvin
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: marvin
+          image: ghcr.io/downunderctf/docker-vendor/xssbot:chrome
+          securityContext:
+            privileged: true
+          ports:
+            - containerPort: 80
+              name: http-marvin-svc
+          env:
+            - name: OUTBOUND_AUTH_METHOD
+              value: "cookiejar"
+            - name: NODE_ENVIRONMENT
+              value: "development"
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 100m
+              memory: 500Mi
+          volumeMounts:
+            - name: cookiejar
+              mountPath: /var/marvin/auth/cookiejar
+              subPath: cookiejar
+      volumes:
+        - name: cookiejar
+          configMap:
+            name: cookiejar
+            items:
+              - key: cookiejar
+                path: cookiejar

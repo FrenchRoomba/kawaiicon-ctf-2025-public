@@ -1,0 +1,22 @@
+name = "ultimate"
+slug = "ssbu"
+flag = "kawaiicon{51BBF8BE3FCD383C02F1453F0000803F}"
+tags = ["rev"]
+
+publish_files = [ "libctf_mod.nro" ]
+
+description = """
+<p>This mod (and all dependencies) are installed on provided Nintendo Switch!</p>
+<p>But, if you&#39;d like to run it yourself, <a href="https://switch.hacks.guide/">hack your Nintendo Switch</a> and put <code>libctf_mod.nro</code> in <code>sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins</code></p>
+<p>This mod also depends on </p>
+<ul>
+<li><a href="https://github.com/Raytwo/ARCropolis/releases/download/v4.0.7/release.zip">libarcropolis.nro</a></li>
+<li><a href="https://github.com/ultimate-research/nro-hook-plugin/releases/download/v0.4.0/libnro_hook.nro">libnro_hook.nro</a></li>
+<li><a href="https://github.com/HDR-Development/smashline/releases/download/v1.6.4/libsmashline_plugin.nro">libsmashline_plugin.nro</a></li>
+<li><a href="https://github.com/skyline-dev/skyline/releases/download/beta/skyline.zip">Skyline</a></li>
+</ul>
+<p>You can also run this mod on an emulator (Ryujinx works well).</p>
+<p>If you rev it well, you can even get the solution without an emulator or a Nintendo Switch (but you will still need a copy of the game).</p>
+<p>Hint: You do not need to modify the mod at all, so please don&#39;t change the mods installed on the Switch!</p>
+"""
+author = "sharlot"

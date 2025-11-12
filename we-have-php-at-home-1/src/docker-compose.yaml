@@ -1,0 +1,7 @@
+services:
+  web:
+    build: "."
+    volumes:
+    - ./flag.txt:/opt/psweb/flag.txt
+    ports:
+    - 80:80

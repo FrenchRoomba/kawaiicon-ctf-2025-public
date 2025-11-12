@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Submit a Survey</title>
+    <script>
+      function submitSurvey(evt) {
+        evt.preventDefault();
+        fetch("/api/survey", {
+          method: "POST",
+          body: new FormData(document.querySelector("form")),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            window.location.href = `/view.html?surveyId=${data}`;
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+          });
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Submit a Survey!</h1>
+    <p>
+      Submit a survey on the CTF, create a survey at
+      <a href="https://surveyjs.io/create-free-survey"
+        >https://surveyjs.io/create-free-survey</a
+      >
+      and sent us the JSON if your lucky the admins might get around to filling
+      it out.
+    </p>
+    <form onsubmit="submitSurvey(event)">
+      <textarea
+        rows="4"
+        cols="50"
+        placeholder="Survey JSON"
+        name="survey"
+      ></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

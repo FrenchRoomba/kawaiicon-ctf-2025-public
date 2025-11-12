@@ -1,0 +1,15 @@
+name = "woof-arf-waf"
+slug = "woof-arf-waf"
+flag = "kawaiicon{2e152f8e48c588e8f65745c98c28c263}"
+tags = ["web"]
+connection_type = "LINK"
+connection_info = "https://woof-arf-waf.ctf.frenchroomba.nz"
+
+publish_files = ["src"]
+
+description = """"""
+author = "?"
+
+[checks]
+script = "solve/autosolve.sh"
+remote-arg = "https://woof-arf-waf.ctf.frenchroomba.nz"

@@ -1,0 +1,28 @@
+version: '3.9'
+services:
+  api:
+    build: "services/api"
+    image: "ml_challenge_api" # Can change to a registry path if you want to be able to push there
+    deploy:
+      mode: replicated
+      replicas: 1 # Can set to multiple if deploying to a swarm
+#      resources:
+#        reservations:
+#          devices:
+#            - driver: nvidia
+#              count: 1
+#              capabilities: [gpu]
+    environment:
+      device: "cpu" # Change to "cuda" if running in a container with access to a GPU, not demonstrated here
+      FLAG: "FLAG[DREAD_VEGETABLES]"
+      THRESHOLD: 0.99 # Cosine similarity to the embedding of the target image required
+    ports:
+      - "8000:8000"
+  frontend:
+    build: "services/frontend"
+    image: "ml_challenge_frontend"
+    deploy:
+      mode: replicated
+      replicas: 1
+    ports:
+      - "80:80"

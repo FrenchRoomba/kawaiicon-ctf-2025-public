@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flag
+data:
+  flag.txt: |
+    kawaiicon{327426bdf568e8a2bb18dd4ded9757e9}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: linkedin-zip
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: linkedin-zip
+  template:
+    metadata:
+      labels:
+        app: linkedin-zip
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: linkedin-zip
+          image: "ghcr.io/frenchroomba/linkedin-zip/linkedin-zip@sha256:e4ffe73a1be134b3f0785e29e4d8cda31240bca352ebb5df69a54b4a87e27a8c"
+          ports:
+            - containerPort: 1337
+          volumeMounts:
+            - name: config-volume
+              mountPath: /home/ctf/chal/flag.txt
+              subPath: flag.txt
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 100m
+              memory: 500Mi
+          securityContext:
+            privileged: true
+      imagePullSecrets:
+        - name: ghcr-pull
+      volumes:
+        - name: config-volume
+          configMap:
+            name: flag
+            items:
+              - key: flag.txt
+                path: flag.txt

@@ -1,0 +1,25 @@
+[[stages]]
+challenges = [
+"sm64/challenge.toml", "clonehero/challenge.toml", "super-viewer/challenge.toml", "we-have-php-at-home-1/challenge.toml"
+]
+
+[[stages]]
+challenges = [
+"ssbm/challenge.toml", "secure-image-platform/challenge.toml", "dogwalk/challenge.toml", "we-have-php-at-home-2/challenge.toml"
+]
+
+[[stages]]
+challenges = [
+"ssbu/challenge.toml", "touch-grass/challenge.toml", "graph-me-up-inside/challenge.toml", "woof-arf-waf/challenge.toml"
+]
+
+
+[[stages]]
+challenges = [
+"stonks/challenge.toml", "ecb/challenge.toml", "linkedin-zip/challenge.toml", "survey/challenge.toml"
+]
+
+[[stages]]
+challenges = [
+"amxiety/challenge.toml", "image-lock/challenge.toml", "sqli2win/challenge.toml", "dc/challenge.toml"
+]

@@ -1,0 +1,17 @@
+name = "sqli2win"
+slug = "sqli2win"
+flag = "kawaiicon{e61f0e25a448b2d754d1256d29106294}"
+tags = ["pwn"]
+connection_type = "CMD"
+connection_info = "nc tcp.ctf.frenchroomba.nz 30001"
+
+publish_files = [ "src/docker-compose.yml", "src/Dockerfile", "src/flag.txt", "src/nix", "src/sqli2win" ]
+
+
+description = ""
+author = "jamie"
+
+[checks]
+script = "solve/autosolve.sh"
+local-arg = "localhost"
+remote-arg = "tcp.ctf.frenchroomba.nz 30001"

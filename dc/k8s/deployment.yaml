@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flag
+data:
+  flag.txt: |
+    kawaiicon{f371a32c6fd6e111c138de3ccee87d5b}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: web
+          image: "ghcr.io/frenchroomba/dc/dc@sha256:9f095e71db01255be48d35254c1dca034300862ab8019267ad4dc9a75b22e18f"
+          ports:
+            - containerPort: 80
+              name: http-web-svc
+          volumeMounts:
+            - name: config-volume
+              mountPath: /flag.txt
+              subPath: flag.txt
+          resources:
+            limits:
+              memory: 2000Mi
+            requests:
+              cpu: 50m
+              memory: 500Mi
+      imagePullSecrets:
+        - name: ghcr-pull
+      volumes:
+        - name: config-volume
+          configMap:
+            name: flag
+            items:
+              - key: flag.txt
+                path: flag.txt

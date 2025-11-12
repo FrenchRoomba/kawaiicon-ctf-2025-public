@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    volumes:
+    - ./flag.txt:/flag.txt:ro
+    ports:
+    - 80:80
