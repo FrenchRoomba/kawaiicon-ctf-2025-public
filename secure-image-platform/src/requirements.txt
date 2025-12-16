@@ -44,7 +44,7 @@ idna==3.10
     # via
     #   anyio
     #   httpx
-litestar==2.17.0
+litestar==2.18.0
     # via secure-image-platform
 litestar-htmx==0.5.0
     # via litestar
