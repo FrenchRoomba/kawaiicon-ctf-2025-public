@@ -84,7 +84,7 @@ platformdirs==4.4.0
     # via black
 polyfactory==2.22.2
     # via litestar
-protobuf==6.32.1
+protobuf==6.33.5
     # via onnxruntime
 pydantic==2.11.8
     # via secure-image-platform
